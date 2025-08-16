@@ -8,6 +8,44 @@ com recursos de:
 - **Gerador de Diagramas**: cria UML, fluxogramas e gráficos de dependência.
 - **Documentação Viva**: gera documentação atualizada com base no código real.
 
+## 🏗️ Arquitetura Geral
+```
+┌─────────────────────────────────────┐
+│         React Frontend              │ ← UI rica (D3.js, React Flow)
+│  (roda dentro do Tauri webview)     │
+├─────────────────────────────────────┤
+│         Tauri Bridge                │ ← IPC/HTTP local
+├─────────────────────────────────────┤
+│      Kotlin + Ktor Backend          │ ← Parser + análise
+│   (processo separado, API local)    │
+└─────────────────────────────────────┘
+```
+## 🏗️ Arquitetura Scanner ( Deterministica + Hibrida)
+```
+┌─────────────────────────────────┐
+│    Camada IA (Opcional)         │ ← Insights, explicações
+├─────────────────────────────────┤
+│    Engine Determinística        │ ← Estrutura, relações  
+├─────────────────────────────────┤
+│    File System                  │ ← Código fonte
+└─────────────────────────────────┘
+```
+## 📂 Estrutura de Diretorios 
+```
+codemapper/
+├── engine/                ← Kotlin determinístico
+│   ├── parser/            
+│   ├── analyzer/          
+│   └── metrics/           
+├── ai-layer/              ← IA opcional
+│   ├── insights/          
+│   ├── explanations/      
+│   └── documentation/    
+└── frontend/              ← React
+    ├── structure-view/    ← Sempre disponível
+    └── insights-view/     ← Só se IA enabled
+
+```
 ## 🖥️ Stack
 - **Backend**: Kotlin (engine de análise)
 - **Frontend**: React + Tauri
