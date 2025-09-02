@@ -1,62 +1,45 @@
 package com.codemapper.analysis.collectors
 
+import Java9Lexer
+import Java9Parser
 import com.codemapper.analysis.model.*
+import com.codemapper.analysis.visitors.JavaClassVisitor
+import org.antlr.v4.runtime.CharStreams
+import org.antlr.v4.runtime.CommonTokenStream
 import java.nio.file.Files
 import java.nio.file.Path
 
 class JavaAntlrCollector {
 
-    fun parseFile(file: Path) : List<ClassInfo> {
+    fun parseFile(file: Path): List<ClassInfo> {
         return try {
             // 1) Ler arquivo
             val content = Files.readString(file)
 
-            // 2) Setup ANT
-            val fileName = file.fileName.toString()
+            // 2) Setup ANTLR4 Parser
+            val lexer = Java9Lexer(CharStreams.fromString(content))
+            val tokens = CommonTokenStream(lexer)
+            val parser = Java9Parser(tokens)
+            val tree = parser.compilationUnit()
 
-            val classInfo = ClassInfo(
-                name = fileName.removeSuffix(".java"),
-                packageName = extractPackageName(content),
+            // 3) Usar visitor para extrair classes
+            val visitor = JavaClassVisitor(file.toString())
+            visitor.visit(tree)
+            
+            visitor.getClasses()
+        } catch (e: Exception) {
+            // Fallback: retorna informação básica do arquivo
+            val fileName = file.fileName.toString().removeSuffix(".java")
+            val fallbackClass = ClassInfo(
+                name = fileName,
+                packageName = null,
                 filePath = file.toString(),
-                methods = extractMethods(content),
-                fields = extractFields(content),
-                imports = extractImports(content)
+                methods = emptyList(),
+                fields = emptyList(),
+                imports = emptyList()
             )
-            listOf(classInfo)
-        } catch ( e: Exception) {
-            emptyList()
+            listOf(fallbackClass)
         }
-    }
-
-    private fun extractPackageName(content: String): String? {
-        val packageRegex = Regex("""package\s+([\w.]+)\s*;""")
-        return packageRegex.find(content)?.groupValues?.get(1)
-    }
-
-    private fun extractImports(content: String): List<String> {
-        val importRegex = Regex("""import\s+([\w.*]+)\s*;""")
-        return importRegex.findAll(content).map { it.groupValues[1] }.toList()
-    }
-
-    private fun extractMethods(content: String): List<MethodInfo> {
-        val methodRegex = Regex("""(public|private|protected)?\s*(static)?\s*(\w+)\s+(\w+)\s*\([^)]*\)\s*\{""")
-        return methodRegex.findAll(content).map { match ->
-            MethodInfo(
-                name = match.groupValues[4],
-                returnType = match.groupValues[3].takeIf { it != "void" },
-                parameters = emptyList()
-            )
-        }.toList()
-    }
-
-    private fun extractFields(content: String): List<FieldInfo> {
-        val fieldRegex = Regex("""(public|private|protected)?\s*(static|final)?\s*(\w+)\s+(\w+)\s*[=;]""")
-        return fieldRegex.findAll(content).map { match ->
-            FieldInfo(
-                name = match.groupValues[4],
-                type = match.groupValues[3]
-            )
-        }.toList()
     }
 }
 

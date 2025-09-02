@@ -1,7 +1,10 @@
 package com.codemapper.analysis
 
-import com.codemapper.analysis.collectors.SimpleJavaCollector
+import com.codemapper.analysis.collectors.JavaAntlrCollector
+import com.codemapper.analysis.collectors.KotlinAntlrCollector
 import com.codemapper.analysis.model.*
+import com.codemapper.analysis.relationships.KotlinRelationshipAnalyzer
+import com.codemapper.analysis.relationships.RelationshipGraph
 import com.codemapper.fs.ProjectScanner
 import com.codemapper.fs.ProjectStats
 import kotlinx.coroutines.*
@@ -12,7 +15,9 @@ import java.util.concurrent.Semaphore
 class CodeAnalyzer(
     private val concurrency: Int = Runtime.getRuntime().availableProcessors()
 ) {
-    private val javaCollector = SimpleJavaCollector()
+    private val javaCollector = JavaAntlrCollector()
+    private val kotlinCollector = KotlinAntlrCollector()
+    private val relationshipAnalyzer = KotlinRelationshipAnalyzer()
 
     suspend fun analyzeFiles(files: List<Path>): AnalysisResult = coroutineScope {
         val semaphore = Semaphore(concurrency)
@@ -25,7 +30,7 @@ class CodeAnalyzer(
                 try {
                     when (file.toString().substringAfterLast('.').lowercase()) {
                         "java" -> javaCollector.parseFile(file)
-                        "kt" -> emptyList() // TODO: Implementar Kotlin collector
+                        "kt" -> kotlinCollector.parseFile(file)
                         else -> emptyList()
                     }
                 } catch (e: Exception) {
@@ -41,12 +46,19 @@ class CodeAnalyzer(
             results.addAll(classList)
         }
 
+        // Analisar relacionamentos após coletar todas as classes
+        val relationships = relationshipAnalyzer.analyzeRelationships(
+            classes = results.toList(),
+            projectPath = files.firstOrNull()?.parent ?: Path.of(".")
+        )
+
         AnalysisResult(
             classes = results.toList(),
             totalFiles = files.size,
             successfulFiles = files.size - errors.size,
             errors = errors.toList(),
-            metrics = calculateMetrics(results)
+            metrics = calculateMetrics(results),
+            relationships = relationships
         )
     }
 
@@ -95,7 +107,8 @@ data class AnalysisResult(
     val totalFiles: Int,
     val successfulFiles: Int,
     val errors: List<AnalysisError>,
-    val metrics: CodeMetrics
+    val metrics: CodeMetrics,
+    val relationships: RelationshipGraph
 )
 
 @Serializable
