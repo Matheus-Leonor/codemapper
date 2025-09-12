@@ -1,20 +1,22 @@
-
-import Sidebar from "./components/Sidebar";
-import { FaHome, FaUser, FaCog } from "react-icons/fa";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import SideBar from "./components/Sidebar";
+import Diagrams from "./pages/diagrams";
+import Imports from "./pages/imports";
 
 function App() {
-  const sidebarItems = [
-    { label: "Home", icon: <FaHome /> },
-    { label: "Perfil", icon: <FaUser /> },
-    { label: "Configurações", icon: <FaCog /> },
-  ];
-
-  return (
-    <div className="flex">
-      <Sidebar items={sidebarItems} />
-    </div>
-  );
+     return (
+          <BrowserRouter>
+               <div className="flex">
+                    <div>
+                         <SideBar />
+                    </div>
+                    <Routes>
+                         <Route path="/imports" element={<Imports/>}></Route>
+                         <Route path="/diagrams" element={<Diagrams/>}></Route>
+                    </Routes>
+               </div>
+          </BrowserRouter>
+     );
 }
 
 export default App;
-

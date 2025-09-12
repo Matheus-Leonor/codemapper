@@ -1,26 +1,22 @@
-import React, { useState } from "react";
-import SidebarItem from "./SidebarItem";
+import { Link } from "react-router-dom";
 
-
-interface SidebarProps {
-  items: { label: string; icon?: React.ReactNode }[];
-}
-
-const Sidebar: React.FC<SidebarProps> = ({ items }) => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
-  return (
-    <div className="w-64 bg-gray-900 min-h-screen p-4 flex flex-col gap-2">
-      {items.map((item, index) => (
-        <SidebarItem
-          key={index}
-          label={item.label}
-          active={activeIndex === index}
-          onClick={() => setActiveIndex(index)}
-        />
-      ))}
-    </div>
-  );
+const SideBar = () => {
+     return (
+          <div className="flex flex-col items-center justify-center h-screen w-64 border-r-1">
+               <aside>
+                    <nav>
+                         <ul className="flex flex-col gap-8  ">
+                              <li>
+                                   <Link className="block border-1  py-2 px-14  text-center" to={"/imports"}>Imports</Link>
+                              </li>
+                              <li >
+                                   <Link className="block border-1 py-2 px-14  text-center" to={"/diagrams"}>Diagrams</Link>
+                              </li>
+                         </ul>
+                    </nav>
+               </aside>
+          </div>
+     );
 };
 
-export default Sidebar;
+export default SideBar;
