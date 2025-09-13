@@ -15,6 +15,9 @@ import kotlin.io.path.isDirectory
 
 fun Route.analysisRoutes() {
     route("/api") {
+        /**
+         * Get path que o front envia
+         */
         get("/analyze") {
             val projectPath = call.request.queryParameters["path"]
             if (projectPath.isNullOrBlank()) {
@@ -42,7 +45,9 @@ fun Route.analysisRoutes() {
                     )
                     return@get
                 }
-
+                /**
+                 * enviando o path para o analyze
+                 */
                 val analyzer = CodeAnalyzer()
                 val result = analyzer.analyzeProject(path)
 
