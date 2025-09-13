@@ -6,7 +6,7 @@ import Imports from "./pages/imports";
 function App() {
      return (
           <BrowserRouter>
-               <div className="flex">
+               <div className="flex min-h-screen bg-neutral-950 text-white">
                     <div>
                          <SideBar />
                     </div>

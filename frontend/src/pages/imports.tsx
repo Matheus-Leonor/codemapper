@@ -1,9 +1,9 @@
-import SelectProjectButton from "../components/importFile"
+import ProjectSelector from "../components/ProjectSelector.tsx"
 
 const ImportInput = () => {
      return(
           <div>
-               <SelectProjectButton/>
+               <ProjectSelector/>
           </div>
      )
 
