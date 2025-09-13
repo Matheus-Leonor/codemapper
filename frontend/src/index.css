@@ -1,2 +1,10 @@
 @import "tailwindcss";
 
+body {
+  background-color: #000000; /* slate-900 */
+  color: #f1f5f9; /* slate-100 */
+}
+
+#root {
+  min-height: 100vh;
+}
