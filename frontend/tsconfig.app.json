@@ -7,7 +7,7 @@
           "module": "ESNext",
           "skipLibCheck": true,
 
-          "moduleResolution": "Node", // <-- Alterado
+          "moduleResolution": "bundler", // <-- Alterado para suportar Tailwind
           "allowImportingTsExtensions": true,
           "verbatimModuleSyntax": true,
           "moduleDetection": "force",
@@ -20,8 +20,6 @@
           "erasableSyntaxOnly": true,
           "noFallthroughCasesInSwitch": true,
           "noUncheckedSideEffectImports": true,
-
-          "types": ["@tauri-apps/api"] // <-- Adicionado
      },
      "include": ["src"]
 }
