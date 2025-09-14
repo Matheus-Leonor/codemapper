@@ -1,13 +1,63 @@
+export interface ClassInfo {
+     name: string;
+     packageName: string | null;
+     filePath: string;
+     methods: MethodInfo[];
+     fields: FieldInfo[];
+     imports: string[];
+     modifiers: string[];
+     linesOfCode: number | null;
+     superclass: string | null;
+     interfaces: string[];
+}
+
+export interface MethodInfo {
+     name: string;
+     returnType: string | null;
+     parameters: ParameterInfo[];
+     modifiers: string[];
+     linesOfCode: number | null;
+}
+
+export interface ParameterInfo {
+     name: string;
+     type: string | null;
+}
+
+export interface FieldInfo {
+     name: string;
+     type: string | null;
+     modifiers: string[];
+}
+
 export interface AnalysisResponse {
      success: boolean;
-     metadata?: {
+     message: string;
+     data: {
           projectPath: string;
-          analysisTimeMs: number;
-          filesAnalyzed: number;
-          classesFound: number;
-          languagesDetected: string[];
+          projectStats: {
+               totalFiles: number;
+               codeFiles: number;
+               totalLines: number;
+               codeLines: number;
+          };
+          analysisResult: {
+               classes: ClassInfo[];
+               totalFiles: number;
+               successfulFiles: number;
+               errors: any[];
+               metrics: {
+                    totalClasses: number;
+                    totalMethods: number;
+                    totalFields: number;
+                    totalImports: number;
+                    averageMethodsPerClass: number;
+                    averageFieldsPerClass: number;
+                    packageDistribution: Record<string, number>;
+               };
+               relationships: any;
+          };
      };
-     // Adicione outros campos conforme ProjectAnalysisResult
 }
 
 export class AnalysisService {
