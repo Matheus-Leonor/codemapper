@@ -1,7 +1,10 @@
+import DiagramFlow from "../components/DiagramFlow";
+
 const Diagrams = () => {
+     
      return (
-          <div>
-               <h1>diagrams</h1>
+          <div className="flex flex-col items-center justify-center h-screen w-full">
+               <DiagramFlow />
           </div>
      );
 };
