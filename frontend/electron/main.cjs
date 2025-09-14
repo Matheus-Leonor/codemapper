@@ -12,6 +12,8 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       enableRemoteModule: false,
+      webSecurity: false, // Permite carregamento de arquivos locais
+      allowRunningInsecureContent: true, // Para desenvolvimento
       preload: path.join(__dirname, 'preload.cjs')
     },
     icon: path.join(__dirname, 'assets/icon.png'), // Opcional
