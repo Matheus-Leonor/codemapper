@@ -1,6 +1,9 @@
 import { useState } from "react";
 import ProjectSelector from "../components/ProjectSelector.tsx";
 import type { AnalysisResponse, ClassInfo } from "../services/analysis.service";
+import SeeDiagram from "../components/SeeDiagram.tsx";
+
+
 
 const ImportInput = () => {
      const [analysisData, setAnalysisData] = useState<AnalysisResponse | null>(null);
@@ -42,14 +45,13 @@ const ImportInput = () => {
      if (!analysisData) {
           return (
                <div className="flex-1 p-6">
-                    <h1 className="text-2xl font-bold mb-6">Análise de Imports</h1>
                     <ProjectSelector onResult={handleAnalysisResult} />
                </div>
           );
      }
 
      return (
-          <div className="flex-1 p-6">
+          <div className="flex-1 p-6 ">
                <div className="mb-6">
                     <h1 className="text-2xl font-bold mb-2">Imports - {analysisData.data.projectPath}</h1>
                     <div className="text-sm text-gray-400">
@@ -64,42 +66,42 @@ const ImportInput = () => {
                          placeholder="Buscar por classe, package ou import..."
                          value={searchTerm}
                          onChange={(e) => setSearchTerm(e.target.value)}
-                         className="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-blue-500"
+                         className="w-full px-4 py-2 bg-purple-800 border border-black rounded-lg text-white focus:outline-none focus:border--500"
                     />
                </div>
 
-               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 ">
                     {/* Lista de Imports */}
-                    <div className="bg-gray-800 rounded-lg p-4">
+                    <div className="bg-purple-800 rounded-lg p-4">
                          <h2 className="text-lg font-semibold mb-4">Todos os Imports ({allImports.length})</h2>
-                         <div className="max-h-96 overflow-y-auto">
+                         <div className="max-h-96 overflow-y-auto ">
                               {allImports.map((imp, index) => (
                                    <div
                                         key={index}
                                         onClick={() => handleImportClick(imp)}
-                                        className="p-2 hover:bg-gray-700 cursor-pointer rounded border-b border-gray-600 last:border-b-0"
+                                        className="p-2 hover:bg-blue-950 cursor-pointer rounded border-b border-black last:border-b-0"
                                    >
-                                        <div className="font-mono text-sm text-blue-400">{imp}</div>
+                                        <div className="font-mono text-sm text-cyan-300">{imp}</div>
                                    </div>
                               ))}
                          </div>
                     </div>
 
                     {/* Lista de Classes */}
-                    <div className="bg-gray-800 rounded-lg p-4">
+                    <div className="bg-purple-800 rounded-lg p-4 ">
                          <h2 className="text-lg font-semibold mb-4">Classes ({filteredClasses.length})</h2>
                          <div className="max-h-96 overflow-y-auto">
                               {filteredClasses.map((cls, index) => (
                                    <div
                                         key={index}
                                         onClick={() => handleClassClick(cls)}
-                                        className={`p-3 hover:bg-gray-700 cursor-pointer rounded border-b border-gray-600 last:border-b-0 ${
+                                        className={`p-3 hover:bg-blue-950 cursor-pointer rounded border-b border-black last:border-b-0  ${
                                              selectedClass?.name === cls.name ? 'bg-blue-900' : ''
                                         }`}
                                    >
-                                        <div className="font-semibold text-green-400">{cls.name}</div>
-                                        <div className="text-sm text-gray-400">{cls.packageName || 'default package'}</div>
-                                        <div className="text-xs text-gray-500 mt-1">{cls.imports.length} imports</div>
+                                        <div className="font-semibold text-green-300">{cls.name}</div>
+                                        <div className="text-sm text-blue-50">{cls.packageName || 'default package'}</div>
+                                        <div className="text-xs text-blue-50 mt-1">{cls.imports.length} imports</div>
                                    </div>
                               ))}
                          </div>
@@ -108,11 +110,11 @@ const ImportInput = () => {
 
                {/* Detalhes da Classe Selecionada */}
                {selectedClass && (
-                    <div className="mt-6 bg-gray-800 rounded-lg p-4">
+          <div className="flex-1 p-6">
                          <h2 className="text-lg font-semibold mb-4">
                               Detalhes: {selectedClass.name}
                          </h2>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
                               <div>
                                    <h3 className="font-medium text-gray-300 mb-2">Informações</h3>
                                    <div className="space-y-1 text-sm">
@@ -141,17 +143,18 @@ const ImportInput = () => {
                )}
 
                {/* Botão para nova análise */}
-               <div className="mt-6 text-center">
+               <div className="flex justify-center gap-4 mt-6 text-center">
                     <button
                          onClick={() => {
                               setAnalysisData(null);
                               setSelectedClass(null);
                               setSearchTerm("");
                          }}
-                         className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg"
+                         className="cursor-pointer px-4 py-2 bg-purple-800  text-white rounded-4xl"
                     >
                          Analisar Outro Projeto
                     </button>
+                    <SeeDiagram/>
                </div>
           </div>
      );

@@ -6,6 +6,7 @@
     "router": "^2.2.0"
   },
   "devDependencies": {
-    "electron": "^38.1.0"
+    "electron": "^38.1.0",
+    "tailwind-scrollbar": "^4.0.2"
   }
 }

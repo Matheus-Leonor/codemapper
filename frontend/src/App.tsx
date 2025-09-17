@@ -6,8 +6,8 @@ import Imports from "./pages/imports";
 function App() {
      return (
           <HashRouter>
-               <div className="flex min-h-screen bg-neutral-950 text-white">
-                    <div>
+               <div className="flex h-screen w-screen overflow-hidden">
+                    <div >
                          <SideBar />
                     </div>
                     <Routes>

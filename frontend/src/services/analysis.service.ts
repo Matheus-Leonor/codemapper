@@ -30,6 +30,13 @@ export interface FieldInfo {
      modifiers: string[];
 }
 
+type Any = [
+     {
+          any:string,
+     }
+]     
+
+
 export interface AnalysisResponse {
      success: boolean;
      message: string;
@@ -45,7 +52,7 @@ export interface AnalysisResponse {
                classes: ClassInfo[];
                totalFiles: number;
                successfulFiles: number;
-               errors: any[];
+               errors: Any[];
                metrics: {
                     totalClasses: number;
                     totalMethods: number;
@@ -55,7 +62,7 @@ export interface AnalysisResponse {
                     averageFieldsPerClass: number;
                     packageDistribution: Record<string, number>;
                };
-               relationships: any;
+               relationships: Any;
           };
      };
 }
