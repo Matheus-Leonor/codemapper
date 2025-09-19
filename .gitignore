@@ -11,7 +11,14 @@ build/
 out/
 target/
 dist/
+
+# Gradle files
 .gradle/
+**/build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+.gradletasknamecache
 
 # Dependencies
 node_modules/
